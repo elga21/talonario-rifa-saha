@@ -451,9 +451,12 @@ function initMediaGallery() {
     if (!video || videoHasError) return;
     soundEnabled = true;
     video.muted = false;
-    video.play().catch(() => {
-      video.muted = true;
-    });
+    video.volume = 1;
+    if (slides[current] && slides[current].dataset.type === 'video') {
+      video.play().catch(() => {
+        video.muted = true;
+      });
+    }
     updateSoundBtn();
   }
 
@@ -470,16 +473,23 @@ function initMediaGallery() {
     });
   }
 
-  // Los navegadores bloquean el audio automático hasta el primer toque/clic del usuario
+  // Desbloquea el audio en el primer clic/toque del usuario (incluso si está viendo una foto)
   const unlockAudioOnce = () => {
-    if (!soundEnabled && video && !videoHasError && slides[current].dataset.type === 'video') {
-      enableSound();
+    soundEnabled = true;
+    if (video && !videoHasError) {
+      video.muted = false;
+      video.volume = 1;
+      if (slides[current] && slides[current].dataset.type === 'video') {
+        video.play().catch(() => {
+          video.muted = true;
+          soundEnabled = false;
+        });
+      }
+      updateSoundBtn();
     }
-    window.removeEventListener('pointerdown', unlockAudioOnce);
-    window.removeEventListener('keydown', unlockAudioOnce);
   };
-  window.addEventListener('pointerdown', unlockAudioOnce, { once: true });
-  window.addEventListener('keydown', unlockAudioOnce, { once: true });
+  window.addEventListener('click', unlockAudioOnce, { once: true });
+  window.addEventListener('touchend', unlockAudioOnce, { once: true });
 
   if (video) {
     video.addEventListener('error', () => {
@@ -543,12 +553,13 @@ function initMediaGallery() {
     if (isVideo && video && !videoHasError) {
       if (progressBar) progressBar.style.width = '0%';
       video.currentTime = 0;
-      video.muted = !soundEnabled;
+      video.volume = 1;
+      // Intentar reproducir con sonido si el navegador lo permite; si lo bloquea, caer a silencio
+      video.muted = false;
       updateSoundBtn();
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
-          // Si el navegador bloquea autoplay con audio, intenta en silencio
           video.muted = true;
           updateSoundBtn();
           video.play().catch(() => startImageTimer(IMAGE_DURATION_MS));

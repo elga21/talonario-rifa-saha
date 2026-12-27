@@ -473,7 +473,21 @@ function initMediaGallery() {
     });
   }
 
-  // Desbloquea el audio en el primer clic/toque del usuario (incluso si está viendo una foto)
+  if (video) {
+    video.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (video.muted) {
+        enableSound();
+      } else {
+        soundEnabled = false;
+        video.muted = true;
+        updateSoundBtn();
+      }
+      if (video.paused) {
+        video.play().catch(() => {});
+      }
+    });
+  }
   const unlockAudioOnce = () => {
     soundEnabled = true;
     if (video && !videoHasError) {
@@ -554,13 +568,13 @@ function initMediaGallery() {
       if (progressBar) progressBar.style.width = '0%';
       video.currentTime = 0;
       video.volume = 1;
-      // Intentar reproducir con sonido si el navegador lo permite; si lo bloquea, caer a silencio
-      video.muted = false;
+      video.muted = !soundEnabled;
       updateSoundBtn();
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
           video.muted = true;
+          soundEnabled = false;
           updateSoundBtn();
           video.play().catch(() => startImageTimer(IMAGE_DURATION_MS));
         });
@@ -582,21 +596,21 @@ function initMediaGallery() {
     dot.addEventListener('click', () => goToSlide(Number(dot.dataset.index)));
   });
 
+  // Solo pausar el temporizador de fotos al pasar el mouse en escritorio (nunca pausar el video)
   slider.addEventListener('mouseenter', () => {
-    isPaused = true;
-    clearTimeout(timer);
-    if (progressAnim) progressAnim.pause();
-    if (video && !videoHasError && slides[current].dataset.type === 'video') {
-      video.pause();
+    if (slides[current].dataset.type === 'image') {
+      isPaused = true;
+      clearTimeout(timer);
+      if (progressAnim) progressAnim.pause();
     }
   });
 
   slider.addEventListener('mouseleave', () => {
-    isPaused = false;
-    if (slides[current].dataset.type === 'video' && video && !videoHasError) {
-      video.play().catch(() => startImageTimer(IMAGE_DURATION_MS));
-    } else {
-      startImageTimer(IMAGE_DURATION_MS);
+    if (isPaused) {
+      isPaused = false;
+      if (slides[current].dataset.type === 'image') {
+        startImageTimer(IMAGE_DURATION_MS);
+      }
     }
   });
 

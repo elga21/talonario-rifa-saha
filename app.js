@@ -430,6 +430,7 @@ function initMediaGallery() {
   const progressBar = document.getElementById('sliderProgressBar');
   const video = document.getElementById('productVideo');
   const videoFallback = document.getElementById('videoFallback');
+  const soundBtn = document.getElementById('videoSoundBtn');
 
   const IMAGE_DURATION_MS = 2000;
   let current = 0;
@@ -437,6 +438,48 @@ function initMediaGallery() {
   let progressAnim = null;
   let isPaused = false;
   let videoHasError = false;
+  let soundEnabled = false;
+
+  function updateSoundBtn() {
+    if (!soundBtn || !video) return;
+    const isVideoSlide = slides[current] && slides[current].dataset.type === 'video' && !videoHasError;
+    soundBtn.classList.toggle('hidden', !isVideoSlide);
+    soundBtn.textContent = video.muted ? '🔇 Activar sonido' : '🔊 Sonido activo';
+  }
+
+  function enableSound() {
+    if (!video || videoHasError) return;
+    soundEnabled = true;
+    video.muted = false;
+    video.play().catch(() => {
+      video.muted = true;
+    });
+    updateSoundBtn();
+  }
+
+  if (soundBtn && video) {
+    soundBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (video.muted) {
+        enableSound();
+      } else {
+        soundEnabled = false;
+        video.muted = true;
+        updateSoundBtn();
+      }
+    });
+  }
+
+  // Los navegadores bloquean el audio automático hasta el primer toque/clic del usuario
+  const unlockAudioOnce = () => {
+    if (!soundEnabled && video && !videoHasError && slides[current].dataset.type === 'video') {
+      enableSound();
+    }
+    window.removeEventListener('pointerdown', unlockAudioOnce);
+    window.removeEventListener('keydown', unlockAudioOnce);
+  };
+  window.addEventListener('pointerdown', unlockAudioOnce, { once: true });
+  window.addEventListener('keydown', unlockAudioOnce, { once: true });
 
   if (video) {
     video.addEventListener('error', () => {
@@ -500,11 +543,15 @@ function initMediaGallery() {
     if (isVideo && video && !videoHasError) {
       if (progressBar) progressBar.style.width = '0%';
       video.currentTime = 0;
+      video.muted = !soundEnabled;
+      updateSoundBtn();
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
-          // Si el navegador bloquea autoplay, avanza tras 2s para no atascar el slider
-          startImageTimer(IMAGE_DURATION_MS);
+          // Si el navegador bloquea autoplay con audio, intenta en silencio
+          video.muted = true;
+          updateSoundBtn();
+          video.play().catch(() => startImageTimer(IMAGE_DURATION_MS));
         });
       }
       return;
@@ -513,6 +560,7 @@ function initMediaGallery() {
     if (video && !videoHasError) {
       video.pause();
     }
+    updateSoundBtn();
 
     startImageTimer(IMAGE_DURATION_MS);
   }

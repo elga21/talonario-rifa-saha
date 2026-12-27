@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gran Rifa de Saha | Smartwatch HAVIT M9078</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Fondos ambientales animados -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="blob blob-pink"></span>
+    <span class="blob blob-gray"></span>
+  </div>
+
+  <!-- Aviso si aún no se configura la URL de Apps Script -->
+  <div id="demoBanner" class="demo-banner hidden">
+    <span>⚠️ Modo demostración local: pega tu URL de Google Apps Script en <code>app.js</code> para sincronizar con Google Sheets en vivo.</span>
+  </div>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">SAHA</span>
+        <div class="brand-text">
+          <strong>Gran Rifa de Saha</strong>
+          <small>100 Números • 00 al 99</small>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="#talonario" class="btn btn-primary btn-sm">Elegir Números</a>
+        <button id="openAdminBtn" class="btn btn-ghost btn-sm" type="button" title="Panel de Administrador">
+          🔒 Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sección Publicitaria / Showcase del Producto -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="promo-pill animate-fade-up" style="--delay: 0s">
+            ✨ GRAN RIFA DE SAHA • SOLO 100 BOLETAS
+          </div>
+          <h1 class="animate-fade-up" style="--delay: 0.08s">
+            GRAN RIFA DE SAHA
+          </h1>
+          <div class="hero-product-title animate-fade-up" style="--delay: 0.14s">
+            <span class="product-kind">Reloj Inteligente</span>
+            <strong class="gradient-text">HAVIT M9078</strong>
+            <small>Wireless Call • Linterna LED • IP68 Waterproof</small>
+          </div>
+
+          <!-- Especificaciones integradas sin marcos -->
+          <ul class="feature-list">
+            <li class="animate-fade-up" style="--delay: 0.22s">
+              <span class="feature-dot">📞</span>
+              <div>
+                <strong>Llamadas Inalámbricas (Wireless Call)</strong>
+                <span>Responde y realiza llamadas Bluetooth con audio nítido sin sacar tu celular.</span>
+              </div>
+            </li>
+            <li class="animate-fade-up" style="--delay: 0.30s">
+              <span class="feature-dot">🔦</span>
+              <div>
+                <strong>Linterna LED Integrada</strong>
+                <span>Iluminación potente al instante para emergencias, salidas o uso nocturno.</span>
+              </div>
+            </li>
+            <li class="animate-fade-up" style="--delay: 0.38s">
+              <span class="feature-dot">💧</span>
+              <div>
+                <strong>Protección IP68 Waterproof</strong>
+                <span>Resistente al agua, lluvia, sudor y polvo. Diseñado para acompañarte en todo.</span>
+              </div>
+            </li>
+            <li class="animate-fade-up" style="--delay: 0.46s">
+              <span class="feature-dot">⚡</span>
+              <div>
+                <strong>Monitoreo Inteligente &amp; Modos Deportivos</strong>
+                <span>Notificaciones en tiempo real, control de salud y batería de larga duración.</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="hero-cta-row animate-fade-up" style="--delay: 0.54s">
+            <a href="#talonario" class="btn btn-primary btn-lg btn-pulse">
+              🎟️ ¡Escoge tus números ahora!
+            </a>
+            <div class="price-inline">
+              <small>Valor por boleta</small>
+              <strong id="ticketPriceLabel">$7.000 COP</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Presentación / Slider Automático de Video y Fotos -->
+        <div class="media-presentation animate-fade-up" style="--delay: 0.2s">
+          <div class="slider-viewport" id="mediaSlider">
+            <!-- Slide 1: Video -->
+            <div class="slide active" data-type="video">
+              <video
+                id="productVideo"
+                src="./reloj.mp4"
+                poster="./reloj1.png"
+                autoplay
+                muted
+                playsinline
+              >
+                Tu navegador no soporta video HTML5.
+              </video>
+              <div id="videoFallback" class="media-fallback hidden">
+                <span>🎬</span>
+                <p>Coloca <code>reloj.mp4</code> en la raíz del proyecto</p>
+              </div>
+              <div class="slide-caption">Video promocional • HAVIT M9078</div>
+            </div>
+
+            <!-- Slide 2: Foto 1 -->
+            <div class="slide" data-type="image">
+              <img src="./reloj1.png" alt="Smartwatch HAVIT M9078 Vista 1" class="ken-burns" onerror="handleImgError(this)" />
+              <div class="slide-caption">Diseño elegante • Blanco &amp; Rosado</div>
+            </div>
+
+            <!-- Slide 3: Foto 2 -->
+            <div class="slide" data-type="image">
+              <img src="./reloj2.png" alt="Smartwatch HAVIT M9078 Vista 2" class="ken-burns" onerror="handleImgError(this)" />
+              <div class="slide-caption">Wireless Call • Linterna LED • IP68</div>
+            </div>
+
+            <span class="floating-tag">HAVIT M9078 • IP68</span>
+
+            <!-- Controles sutiles -->
+            <button type="button" class="slider-nav prev" id="sliderPrev" aria-label="Anterior">‹</button>
+            <button type="button" class="slider-nav next" id="sliderNext" aria-label="Siguiente">›</button>
+
+            <!-- Barra de progreso + puntos -->
+            <div class="slider-hud">
+              <div class="slider-dots" id="sliderDots">
+                <button type="button" class="slider-dot active" data-index="0" aria-label="Video"></button>
+                <button type="button" class="slider-dot" data-index="1" aria-label="Foto 1"></button>
+                <button type="button" class="slider-dot" data-index="2" aria-label="Foto 2"></button>
+              </div>
+              <div class="slider-progress-track">
+                <div class="slider-progress-bar" id="sliderProgressBar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección del Talonario -->
+    <section id="talonario" class="board-section">
+      <div class="container">
+        <div class="board-header">
+          <div>
+            <h2>Talonario Digital (00 - 99)</h2>
+            <p>Toca uno o varios números disponibles para apartarlos. Los números ocupados quedan bloqueados automáticamente.</p>
+          </div>
+          <button id="refreshBtn" class="btn btn-secondary" type="button">
+            🔄 Actualizar disponibilidad
+          </button>
+        </div>
+
+        <!-- Estadísticas y Leyenda -->
+        <div class="stats-bar">
+          <div class="stat-pill">
+            <span class="dot dot-available"></span>
+            <div>
+              <strong id="countAvailable">100</strong>
+              <small>Disponibles</small>
+            </div>
+          </div>
+          <div class="stat-pill">
+            <span class="dot dot-reserved"></span>
+            <div>
+              <strong id="countReserved">0</strong>
+              <small>Apartados (Por confirmar)</small>
+            </div>
+          </div>
+          <div class="stat-pill">
+            <span class="dot dot-paid"></span>
+            <div>
+              <strong id="countPaid">0</strong>
+              <small>Pagados</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cuadrícula de 100 números -->
+        <div id="numbersGrid" class="numbers-grid" aria-live="polite">
+          <!-- Generado dinámicamente por app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Barra flotante de selección -->
+  <div id="selectionBar" class="selection-bar hidden">
+    <div class="container selection-bar-inner">
+      <div class="selection-info">
+        <span class="selection-count">
+          <strong id="selectedCount">0</strong> número(s) seleccionado(s):
+        </span>
+        <div id="selectedPills" class="selected-pills"></div>
+      </div>
+      <div class="selection-actions">
+        <div class="selection-total">
+          <small>Total a pagar</small>
+          <strong id="selectedTotal">$0</strong>
+        </div>
+        <button id="clearSelectionBtn" class="btn btn-ghost btn-sm" type="button">Limpiar</button>
+        <button id="continueBtn" class="btn btn-primary" type="button">
+          Continuar →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: Formulario de Datos (Nombre y Teléfono) -->
+  <div id="formModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close="formModal" aria-label="Cerrar">✕</button>
+      <div class="modal-header">
+        <span class="step-badge">Paso 1 de 2</span>
+        <h3 id="formModalTitle">Apartar tus números</h3>
+        <p>Ingresa tu nombre y teléfono para reservar tus números en el sistema antes de realizar el pago.</p>
+      </div>
+
+      <div class="modal-summary-box">
+        <div>
+          <small>Números elegidos</small>
+          <strong id="formNumbersPreview">—</strong>
+        </div>
+        <div>
+          <small>Total</small>
+          <strong id="formTotalPreview">$0</strong>
+        </div>
+      </div>
+
+      <form id="reserveForm" class="form-stack">
+        <div class="form-group">
+          <label for="buyerName">Nombre completo</label>
+          <input
+            id="buyerName"
+            name="nombre"
+            type="text"
+            placeholder="Ej: Carlos Andrés Pérez"
+            required
+            minlength="3"
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="buyerPhone">Número de teléfono / WhatsApp</label>
+          <input
+            id="buyerPhone"
+            name="telefono"
+            type="tel"
+            placeholder="Ej: 3001234567"
+            required
+            minlength="7"
+            autocomplete="tel"
+          />
+        </div>
+
+        <div id="formError" class="alert-error hidden"></div>
+
+        <button id="submitReserveBtn" type="submit" class="btn btn-primary btn-full">
+          Guardar y ver instrucciones de pago →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Instrucciones de Pago Bre-B + Redirección a WhatsApp -->
+  <div id="paymentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close="paymentModal" aria-label="Cerrar">✕</button>
+      <div class="modal-header">
+        <span class="step-badge success">✓ Números apartados en sistema</span>
+        <h3 id="paymentModalTitle">Instrucciones de Pago</h3>
+        <p>Tus números ya quedaron reservados a tu nombre. Realiza la transferencia y envía tu comprobante por WhatsApp para confirmar el pago.</p>
+      </div>
+
+      <div class="modal-summary-box">
+        <div>
+          <small>Tus números</small>
+          <strong id="payNumbersPreview">—</strong>
+        </div>
+        <div>
+          <small>Valor total</small>
+          <strong id="payTotalPreview">$0</strong>
+        </div>
+      </div>
+
+      <div class="payment-key-card">
+        <small>Llave de pago Bre-B</small>
+        <div class="payment-key-row">
+          <strong id="brebKeyText">1140867869</strong>
+          <button id="copyKeyBtn" type="button" class="btn btn-secondary btn-sm">📋 Copiar llave</button>
+        </div>
+        <p class="payment-note">
+          Realiza la transferencia por el valor total usando esta llave Bre-B y toma captura del comprobante (volante de pago).
+        </p>
+      </div>
+
+      <div class="whatsapp-box">
+        <a
+          id="whatsappConfirmBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-whatsapp btn-full"
+        >
+          💬 Confirmar y enviar volante por WhatsApp (+57 304 606 6330)
+        </a>
+        <small class="wa-helper">
+          Al presionar este botón se abrirá el chat de WhatsApp con tus números pre-cargados para que adjuntes el comprobante.
+        </small>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Panel de Administrador -->
+  <div id="adminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-card modal-card-lg">
+      <button class="modal-close" type="button" data-close="adminModal" aria-label="Cerrar">✕</button>
+      <div class="modal-header">
+        <span class="step-badge">Administración</span>
+        <h3 id="adminModalTitle">Panel de Confirmación de Pagos</h3>
+        <p>Confirma los números pagados o libera reservas vencidas directamente en Google Sheets.</p>
+      </div>
+
+      <!-- Login PIN -->
+      <form id="adminLoginForm" class="admin-login-box">
+        <div class="form-group">
+          <label for="adminPinInput">PIN de Administrador</label>
+          <div class="pin-row">
+            <input id="adminPinInput" type="password" placeholder="Ingresa el PIN de administrador" required />
+            <button type="submit" class="btn btn-primary">Ingresar</button>
+          </div>
+        </div>
+        <div id="adminLoginError" class="alert-error hidden"></div>
+      </form>
+
+      <!-- Contenido Admin Autenticado -->
+      <div id="adminPanelContent" class="hidden">
+        <div class="admin-toolbar">
+          <div class="admin-filters">
+            <button type="button" class="filter-chip active" data-filter="Apartado">Por Confirmar (<span id="admCountReserved">0</span>)</button>
+            <button type="button" class="filter-chip" data-filter="Pagado">Pagados (<span id="admCountPaid">0</span>)</button>
+            <button type="button" class="filter-chip" data-filter="ALL">Todos</button>
+          </div>
+          <button id="adminRefreshBtn" type="button" class="btn btn-secondary btn-sm">🔄 Recargar</button>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>N°</th>
+                <th>Estado</th>
+                <th>Participante</th>
+                <th>Teléfono</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody">
+              <!-- Dinámico -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de notificaciones -->
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Talonario Digital SAHA • Premio: Reloj Inteligente HAVIT M9078 • Pagos Bre-B: 1140867869</p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

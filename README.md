@@ -1,4 +1,4 @@
-#  Gran Rifa de Saha — Smartwatch HAVIT M9078
+#  Gran Rifa de Saha - Smartwatch HAVIT M9078
 
 Talonario de rifa digital interactivo (números del `00` al `99`) diseñado para la **Gran Rifa de Saha**, con presentación multimedia automática del producto, reserva en tiempo real sobre **Google Sheets** mediante **Google Apps Script**, instrucciones de pago **Bre-B**, confirmación por **WhatsApp** y panel de administración.
 
